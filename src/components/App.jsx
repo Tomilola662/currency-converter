@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Header from "./Header";
 import CurrencyForm from "./CurrencyForm";
 import Logo from "./Logo";
+import Footer from "./Footer";
 
 import "./App.css";
 const url =
@@ -51,24 +52,42 @@ function App() {
     amountInFrom,
     exchangeRates,
   ]);
+
   return (
     <div className="app">
       <Header />
-      <CurrencyForm
-        amountInFrom={amountInFrom}
-        onSetAmountInFrom={setAmountInFrom}
-        currencyOptions={currencyOptions}
-        fromCurrency={fromCurrency}
-        toCurrency={toCurrency}
-        onChangeCurrencyfrom={(e) => setFromCurrency(e.target.value)}
-        onChangeCurrencyto={(e) => setToCurrency(e.target.value)}
-        //
-        fromAmount={fromAmount}
-        toAmount={toAmount}
-        setFromAmount={setFromAmount}
-        setToAmount={setToAmount}
-      />
+      <div className="currency-form">
+        <div>
+          <h4>FROM:</h4>
+
+          <CurrencyForm
+            amountInFrom={amountInFrom}
+            onSetAmountInFrom={setAmountInFrom}
+            value={true}
+            currencyOptions={currencyOptions}
+            selectedCurrency={fromCurrency}
+            onChangeCurrency={(e) => setFromCurrency(e.target.value)}
+            amount={fromAmount}
+            onSetAmount={setFromAmount}
+          />
+        </div>
+
+        <div>
+          <h4>TO:</h4>
+          <CurrencyForm
+            currencyOptions={currencyOptions}
+            amountInFrom={amountInFrom}
+            onSetAmountInFrom={setAmountInFrom}
+            value={false}
+            selectedCurrency={toCurrency}
+            onChangeCurrency={(e) => setToCurrency(e.target.value)}
+            amount={toAmount}
+            onSetAmount={setToAmount}
+          />
+        </div>
+      </div>
       <Logo />
+      <Footer />
     </div>
   );
 }

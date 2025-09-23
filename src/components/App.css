@@ -9,22 +9,51 @@ body {
   font-weight: 400;
 }
 .app {
-  height: 85vh;
+  height: 90vh;
   width: 85%;
-  margin: 30px auto;
+  margin: 3% auto;
   background: linear-gradient(to top, #4949fd, #09b0f9);
   color: white;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   gap: 50px;
-  padding: 30px 100px 90px 100px;
-  /* border-radius: 10px; */
+  padding: 1% 5%;
+  position: relative;
 }
 
 .head-text {
-  font-size: 18px;
+  display: inline-block;
+  font-size: 22px;
   font-weight: 400;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  position: relative;
+  background-color: #73e5bf;
+  padding: 5px;
+  /* border-radius: 10px; */
+}
+
+.head-text::before,
+.head-text::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 30px;
+  background-color: white;
+}
+
+.head-text::before {
+  left: 0;
+}
+
+.head-text::after {
+  bottom: 0;
+  right: 0;
+}
+label {
+  font-size: 24px;
   letter-spacing: 3px;
 }
 
@@ -34,14 +63,14 @@ body {
   gap: 50px;
 }
 
-label {
-  font-size: 24px;
-  letter-spacing: 3px;
+.input-section {
+  display: flex;
+  gap: 50px;
 }
 
-.currency-form input,
-.currency-form select {
-  width: 200px;
+.input-section input,
+.input-section select {
+  width: 28%;
   padding: 13px;
   background: none;
   border: none;
@@ -51,23 +80,65 @@ label {
   font-size: 20px;
   color: white;
 }
-
+.input-section select {
+  caret-color: #73e5bf;
+  color: #73e5bf;
+}
 .emoji {
   height: 130px;
   width: 200px;
+  position: absolute;
+  right: 70px;
+  bottom: 30px;
 }
 
-.currency-form input:focus {
-  width: 220px;
-  transition: width 0.25s;
+.footer {
+  font-size: 15px;
 }
 
-.currency-form select {
-  color: rgb(46, 51, 143);
+.footer span {
+  font-size: 20px;
+}
+.app h4 {
+  font-size: 18px;
+  color: #73e5bf;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
 }
 
-.from,
-.to {
-  display: flex;
-  gap: 50px;
+@media screen and (max-width: 768px) {
+  .input-section input,
+  .input-section select {
+    width: 50%;
+  }
+  .app {
+    margin: 0;
+    padding: 25px;
+    width: 100%;
+    height: 100vh;
+  }
+  .emoji {
+    right: 10px;
+    top: 70px;
+    height: 100px;
+    width: 150px;
+  }
+
+  .footer {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .input-section {
+    flex-direction: column;
+  }
+  .input-section input,
+  .input-section select {
+    width: 100%;
+  }
+
+  .emoji {
+    bottom: 0;
+  }
 }
