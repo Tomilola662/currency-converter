@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #091c49;
+  font-family: monospace;
+  font-weight: 400;
+}
+.app {
+  height: 85vh;
+  width: 85%;
+  margin: 30px auto;
+  background: linear-gradient(to top, #4949fd, #09b0f9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 50px;
+  padding: 30px 100px 90px 100px;
+  /* border-radius: 10px; */
+}
+
+.head-text {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+.currency-form {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+label {
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+.currency-form input,
+.currency-form select {
+  width: 200px;
+  padding: 13px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid white;
+  outline: none;
+  caret-color: white;
+  font-size: 20px;
+  color: white;
+}
+
+.emoji {
+  height: 130px;
+  width: 200px;
+}
+
+.currency-form input:focus {
+  width: 220px;
+  transition: width 0.25s;
+}
+
+.currency-form select {
+  color: rgb(46, 51, 143);
+}
+
+.from,
+.to {
+  display: flex;
+  gap: 50px;
+}
